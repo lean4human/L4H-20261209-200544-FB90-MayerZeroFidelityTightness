@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-200544-FB90-MayerZeroFidelityTightness",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge 1$, $d=2^n$, and choose a single-qubit SIC at each of the $n$ sites. For a quantum channel $\\mathcal E(\\rho)=\\sum_{j=1}^r K_j\\rho K_j^\\dagger$ with $\\sum_j K_j^\\dagger K_j=I_d$, let $F_0(\\mathcal E)$ and $F(\\mathcal E)$ be Mayer's 0-fidelity and process fidelity with respect to the identity. Prove the following joint sharpening of Theorem 1.\n\n1. For every such channel, $F(\\mathcal E)\\ge 1-\\frac32(1-F_0(\\mathcal E))$. Equality holds if and only if each Kraus operator belongs to the complex linear span of the identity and Pauli strings of weight one. Equivalently, for every $j$ and every tensor product $P$ of single-qubit Pauli matrices with at least two nonidentity factors, $\\operatorname{Tr}(P^\\dagger K_j)=0$.\n2. For every choice of local SICs and every $f\\in[\\frac13,1]$, there exists such a channel with $F_0(\\mathcal E)=f$ and $F(\\mathcal E)=1-\\frac32(1-f)$.\n\nThe second assertion gives pointwise sharpness of the affine bound throughout its nonnegative range. The first describes all processes attaining that affine bound.",
+          "title": "Mayer's conjecture on sharpness of the 0-fidelity lower bound and its equality cases",
+          "value": "A sharp lower certificate for process fidelity from product-SIC survival measurements, together with an exact characterization of the Kraus operators of channels attaining it."
+        },
+        "zh": {
+          "statement": "设 $n\\ge 1$、$d=2^n$，在 $n$ 个量子比特的每个位点任选一个单量子比特 SIC。对量子信道 $\\mathcal E(\\rho)=\\sum_{j=1}^r K_j\\rho K_j^\\dagger$，其中 $\\sum_j K_j^\\dagger K_j=I_d$，记相对于恒等过程的 Mayer 0-保真度与过程保真度分别为 $F_0(\\mathcal E)$ 与 $F(\\mathcal E)$。证明定理 1 的以下两个结论。\n\n1. 对每个这样的信道，$F(\\mathcal E)\\ge 1-\\frac32(1-F_0(\\mathcal E))$。等号成立当且仅当每个 Kraus 算子均属于恒等算子与权重为一的 Pauli 串的复线性张成空间。等价地，对每个 $j$ 以及每个至少含两个非恒等因子的单量子比特 Pauli 矩阵张量积 $P$，均有 $\\operatorname{Tr}(P^\\dagger K_j)=0$。\n2. 对任意局部 SIC 的选取以及每个 $f\\in[\\frac13,1]$，存在这样的信道使 $F_0(\\mathcal E)=f$ 且 $F(\\mathcal E)=1-\\frac32(1-f)$。\n\n第二条给出仿射下界在其非负范围内的逐值可达性。第一条刻画达到该仿射下界的所有过程。",
+          "title": "Mayer 的 0-保真度下界紧致性猜想及等号情形",
+          "value": "给出由乘积 SIC 存活概率测量得到的最优仿射过程保真度下界，并确切刻画达到该下界的信道的 Kraus 算子。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Karl Mayer"
+        ],
+        "locator": "PDF and printed p. 3, §III after Eq. (20), “This leads us to conjecture that the lower bound in Th. 1 is tight for all n”; §IV, first paragraph, “A description of the worst-case process is an open problem.” Definitions 1–2 and Theorem 1 are on p. 1.",
+        "path": "README.md",
+        "prior_credit": "Mayer proved the two-sided inequality in Theorem 1 and reported numerical SDP evidence of lower-bound tightness for n ≤ 4 in §III. TrureTuring at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the affine lower bound, its complete equality characterization and attainment for each f in [1/3, 1], in D5.S3.Quantum.QuantumChannels.MayerZeroFidelityTightness.result. This is the scope of the present formal target.",
+        "revision": "947566603e4cc6dbc7612ef34ea5de8a15b73a86",
+        "sha256": "0982880021427180b2a6d9ca0bb3cce4faed74cf561e0ff21536ffc4856c18ad"
+      },
+      "state": "preparing",
+      "target_digest": "c5896ed2cc745ab072323db4e514b7a9d6dadfc266c02fe3ce429ea2f2cf06ee"
+    }
+  }
 }
