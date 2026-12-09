@@ -24,6 +24,30 @@
           "value": "给出由乘积 SIC 存活概率测量得到的最优仿射过程保真度下界，并确切刻画达到该下界的信道的 Kraus 算子。"
         }
       },
+      "review": {
+        "boundary_cases": "One qubit is included and the equality test is automatic there because no Pauli word has weight two. The two attainment endpoints give process fidelity zero and one. An empty Kraus family fails trace preservation on a nonempty register.",
+        "correspondence": {
+          "conclusion": "The affine lower inequality holds for every admitted family, with equality exactly for weight-at-most-one Kraus support. Every real f from one third to one inclusive has an attaining channel.",
+          "correspondence": "The frozen manuscript and Lean bind the same data, preserve the direction of Theorem 1’s lower inequality and encode the equality criterion as a biconditional and sharpness as a pointwise existence claim.",
+          "definitions": "Equations (1)–(5) give the local SIC overlap, product states, 0-fidelity and identity-referenced process fidelity. The manuscript takes the equivalent finite Kraus survival and trace forms.",
+          "hypotheses": "Every positive qubit number and every local SIC choice are admitted. The Kraus families are finite, completely positive by representation and trace preserving by the adjoint-product sum.",
+          "reviewer": "site-review-F_vShzzh6ajDCo0PbFdiwr3LhTjXk3wN_pvCSf9jaCA",
+          "scope": "The formal target concerns the affine lower inequality and all its equality cases. Pointwise attainment covers its nonnegative range only. For feasible f below one third the affine bound is negative, so this theorem does not classify minimizers in that range. The upper inequality and best-case SDP (21) are outside the target.",
+          "source_statement": "Mayer, arXiv:2109.09629v1, p. 1, Theorem 1, Eq. (8), proves the two-sided bound. Page 3, §III after SDP (20), reads “This leads us to conjecture that the lower bound in Th. 1 is tight for all n.” Page 3, §IV first paragraph, reads “A description of the worst-case process is an open problem.”"
+        },
+        "dependencies": "Target.lean imports Mathlib. The separate fixed proof citation uses the upstream result, Kraus survival, process trace and the four-symbol Pauli relabeling.",
+        "domains": "The carriers are natural n ≥ 1, four unit vectors in complex dimension two at each site, arbitrary finite Kraus families on complex dimension 2^n, and a real attainment parameter f.",
+        "evidence": {
+          "audit_sha256": "a37e34bf6bb16b926afae37569f00bdbd1e1fcf5b7586a3d1b34407262fa9e62",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bf453273e5a9ed0e1797ad1517efdb4c8abe9e39d4fdae2e1b00c7362f6133a7"
+        },
+        "nonvacuity": "Tetrahedral qubit SICs realize the outer hypothesis. The identity channel is trace preserving and the fixed tight_channel provides an attaining family across the whole stated interval.",
+        "preparer": "site-publication-8016969c638430b694a21fa8ac6bca989c3757a4",
+        "reviewer": "site-review-F_vShzzh6ajDCo0PbFdiwr3LhTjXk3wN_pvCSf9jaCA",
+        "source_sha256": "efde1b4a0e3ff1ea21372a6bb377c15c25fe7bc957602ffe0bd9d45b4028f0a0",
+        "target_digest": "c5896ed2cc745ab072323db4e514b7a9d6dadfc266c02fe3ce429ea2f2cf06ee"
+      },
       "source": {
         "authors": [
           "Karl Mayer"
@@ -34,7 +58,7 @@
         "revision": "8016969c638430b694a21fa8ac6bca989c3757a4",
         "sha256": "efde1b4a0e3ff1ea21372a6bb377c15c25fe7bc957602ffe0bd9d45b4028f0a0"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c5896ed2cc745ab072323db4e514b7a9d6dadfc266c02fe3ce429ea2f2cf06ee"
     }
   }
