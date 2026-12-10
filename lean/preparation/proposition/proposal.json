@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 1$, $d=2^n$, and choose a single-qubit SIC at each of the $n$ sites.",
+      "id": "register-and-local-choices",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n → ∀ s : Fin n → Fin 4 → Fin 2 → ℂ,\n    (∀ i, MayerSIC.IsQubitSIC (s i)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each site $i$, the SIC consists of four unit vectors $s_{i,k}\\in\\mathbb C^2$ satisfying $|\\langle s_{i,k},s_{i,l}\\rangle|^2=1/3$ for $k\\ne l$.",
+      "id": "local-sic",
+      "lean_fragment": "def MayerSIC.IsQubitSIC (s : Fin 4 → Fin 2 → ℂ) : Prop :=\n  (∀ k, star (s k) ⬝ᵥ s k = 1) ∧\n    ∀ k l, k ≠ l → ‖star (s k) ⬝ᵥ s l‖ ^ 2 = (1 / 3 : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\psi_\\kappa=\\bigotimes_{i=1}^n s_{i,\\kappa_i}$ for the $4^n=d^2$ product states.",
+      "id": "product-state",
+      "lean_fragment": "def MayerSIC.productState {n : ℕ} (s : Fin n → Fin 4 → Fin 2 → ℂ)\n    (κ : Fin n → Fin 4) : (Fin n → Fin 2) → ℂ :=\n  fun x => ∏ i, s i (κ i) (x i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a quantum channel $\\mathcal E(\\rho)=\\sum_{j=1}^r K_j\\rho K_j^\\dagger$ with $\\sum_j K_j^\\dagger K_j=I_d$",
+      "id": "kraus-channel",
+      "lean_fragment": "      (∀ (r : ℕ) (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ),\n        (∑ j, (K j)ᴴ * K j) = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In Kraus form the fidelities in Definitions 1 and 2 are\n$$F_0(\\mathcal E)=\\frac{1}{d^2}\\sum_\\kappa\\sum_j |\\langle\\psi_\\kappa,K_j\\psi_\\kappa\\rangle|^2,\\qquad F(\\mathcal E)=\\frac{1}{d^2}\\sum_j |\\operatorname{Tr}K_j|^2.$$",
+      "id": "fidelity-definitions",
+      "lean_fragment": "noncomputable def MayerSIC.zeroFidelity {n r : ℕ}\n    (s : Fin n → Fin 4 → Fin 2 → ℂ)\n    (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : ℝ :=\n  ((2 : ℝ) ^ n)⁻¹ ^ 2 * ∑ κ : Fin n → Fin 4,\n    ∑ j, ‖star (MayerSIC.productState s κ) ⬝ᵥ K j *ᵥ MayerSIC.productState s κ‖ ^ 2\n\n/-- Process fidelity with respect to the identity, in its Kraus trace form. -/\nnoncomputable def MayerSIC.processFidelity {n r : ℕ}\n    (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : ℝ :=\n  ((2 : ℝ) ^ n)⁻¹ ^ 2 * ∑ j, ‖trace (K j)‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A Pauli string is a tensor product of matrices from $\\{I,X,Y,Z\\}$ and its weight is the number of factors different from $I$.",
+      "id": "pauli-weight",
+      "lean_fragment": "inductive MayerSIC.Pauli\n  | I | X | Y | Z\n  deriving DecidableEq\n\nnoncomputable def MayerSIC.pauliMatrix : MayerSIC.Pauli → Matrix (Fin 2) (Fin 2) ℂ\n  | .I => 1\n  | .X => !![0, 1; 1, 0]\n  | .Y => Complex.I • ((!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℂ) * !![1, 0; 0, -1])\n  | .Z => !![1, 0; 0, -1]\n\n/-- Tensor product of a word of single-qubit Pauli matrices. -/\nnoncomputable def MayerSIC.wordOp {n : ℕ} (β : Fin n → MayerSIC.Pauli) :\n    Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ i, MayerSIC.pauliMatrix (β i) (x i) (y i)\n\n/-- Each Kraus operator has zero coefficient on every Pauli word of weight at least two. -/\nnoncomputable def MayerSIC.HasWeightOneSupport {n r : ℕ}\n    (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : Prop :=\n  ∀ j β, 2 ≤ hammingDist β (fun _ => MayerSIC.Pauli.I) →\n    trace ((MayerSIC.wordOp β)ᴴ * K j) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every such channel, $F(\\mathcal E)\\ge 1-\\frac32(1-F_0(\\mathcal E))$.",
+      "id": "affine-bound",
+      "lean_fragment": "          1 - (3 / 2 : ℝ) * (1 - MayerSIC.zeroFidelity s K) ≤ MayerSIC.processFidelity K ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equality holds if and only if each Kraus operator belongs to the complex linear span of the identity and Pauli strings of weight one. Equivalently, for every $j$ and every tensor product $P$ of single-qubit Pauli matrices with at least two nonidentity factors, $\\operatorname{Tr}(P^\\dagger K_j)=0$.",
+      "id": "equality-iff",
+      "lean_fragment": "          (MayerSIC.processFidelity K = 1 - (3 / 2 : ℝ) * (1 - MayerSIC.zeroFidelity s K) ↔\n            MayerSIC.HasWeightOneSupport K)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every choice of local SICs and every $f\\in[\\frac13,1]$, there exists such a channel with $F_0(\\mathcal E)=f$ and $F(\\mathcal E)=1-\\frac32(1-f)$.",
+      "id": "pointwise-attainment",
+      "lean_fragment": "      ∀ f : ℝ, (1 / 3 : ℝ) ≤ f → f ≤ 1 →\n        ∃ (r : ℕ) (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ),\n          (∑ j, (K j)ᴴ * K j) = 1 ∧ MayerSIC.zeroFidelity s K = f ∧\n          MayerSIC.processFidelity K = 1 - (3 / 2 : ℝ) * (1 - f)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8016969c638430b694a21fa8ac6bca989c3757a4",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition combines the lower inequality with a complete equality criterion in terms of Kraus Pauli support and attainment at every f in the closed interval from one third to one.",
+      "credit": "Karl Mayer proved the two-sided bound in Theorem 1, Eq. (8). On p. 3 he conjectured all-n tightness of the lower inequality and asked for a description of the worst-case process. The fixed TrureTuring result gives the Pauli equality criterion and pointwise attainment for every real f in [1/3, 1], as well as the lower inequality.",
+      "motivation": "Product SIC survival measurements estimate process fidelity with respect to the identity. The lower bound quantifies the worst fidelity consistent with a prescribed measurement value in the range where the affine bound is nonnegative.",
+      "statement": "Let $n\\ge 1$, $d=2^n$, and choose a single-qubit SIC at each of the $n$ sites. For a quantum channel $\\mathcal E(\\rho)=\\sum_{j=1}^r K_j\\rho K_j^\\dagger$ with $\\sum_j K_j^\\dagger K_j=I_d$, let $F_0(\\mathcal E)$ and $F(\\mathcal E)$ be Mayer's 0-fidelity and process fidelity with respect to the identity. Prove the following joint sharpening of Theorem 1.\n\n1. For every such channel, $F(\\mathcal E)\\ge 1-\\frac32(1-F_0(\\mathcal E))$. Equality holds if and only if each Kraus operator belongs to the complex linear span of the identity and Pauli strings of weight one. Equivalently, for every $j$ and every tensor product $P$ of single-qubit Pauli matrices with at least two nonidentity factors, $\\operatorname{Tr}(P^\\dagger K_j)=0$.\n2. For every choice of local SICs and every $f\\in[\\frac13,1]$, there exists such a channel with $F_0(\\mathcal E)=f$ and $F(\\mathcal E)=1-\\frac32(1-f)$.\n\nThe second assertion gives pointwise sharpness of the affine bound throughout its nonnegative range. The first describes all processes attaining that affine bound.",
+      "title": "Mayer's conjecture on sharpness of the 0-fidelity lower bound and its equality cases"
+    },
+    "zh": {
+      "contribution": "冻结命题要求证明下界、用 Kraus 算子的 Pauli 支撑刻画等号，并证明从三分之一到一的闭区间内每个 0-保真度都能达到下界。",
+      "credit": "Karl Mayer 在定理 1 式 (8) 中证明了上下界。第 3 页第 III 节式 (20) 后提出所有 n 的下界紧致性猜想，第 IV 节首段提出最坏过程的刻画问题。等号的 Pauli 支撑刻画和闭区间 [1/3, 1] 的逐值可达性由固定的 TrureTuring 声明给出。",
+      "motivation": "乘积 SIC 存活概率可用于估计相对于恒等过程的过程保真度。仿射下界非负时，逐值可达性给出了测得给定 0-保真度时可能的最小过程保真度。",
+      "statement": "设 $n\\ge 1$、$d=2^n$，在 $n$ 个量子比特的每个位点任选一个单量子比特 SIC。对量子信道 $\\mathcal E(\\rho)=\\sum_{j=1}^r K_j\\rho K_j^\\dagger$，其中 $\\sum_j K_j^\\dagger K_j=I_d$，记相对于恒等过程的 Mayer 0-保真度与过程保真度分别为 $F_0(\\mathcal E)$ 与 $F(\\mathcal E)$。Mayer 在定理 1 中证明了下述仿射下界。请刻画等号成立的情形，并证明该下界在其非负范围内逐值可达。\n\n1. 对每个这样的信道，$F(\\mathcal E)\\ge 1-\\frac32(1-F_0(\\mathcal E))$。等号成立当且仅当每个 Kraus 算子均属于恒等算子与权重为一的 Pauli 串的复线性张成空间。等价地，对每个 $j$ 以及每个至少含两个非恒等因子的单量子比特 Pauli 矩阵张量积 $P$，均有 $\\operatorname{Tr}(P^\\dagger K_j)=0$。\n2. 对任意局部 SIC 的选取以及每个 $f\\in[\\frac13,1]$，存在这样的信道使 $F_0(\\mathcal E)=f$ 且 $F(\\mathcal E)=1-\\frac32(1-f)$。\n\n第二条给出仿射下界在其非负范围内的逐值可达性。第一条刻画达到该仿射下界的所有过程。",
+      "title": "Mayer 的 0-保真度下界紧致性猜想及等号情形"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-200544-FB90-MayerZeroFidelityTightness",
+  "review_scope": {
+    "boundary_cases": "One qubit is included and the equality test is automatic there because no Pauli word has weight two. The two attainment endpoints give process fidelity zero and one. An empty Kraus family fails trace preservation on a nonempty register.",
+    "correspondence": {
+      "conclusion": "The affine lower inequality holds for every admitted family, with equality exactly for weight-at-most-one Kraus support. Every real f from one third to one inclusive has an attaining channel.",
+      "correspondence": "The frozen manuscript and Lean bind the same data, preserve the direction of Theorem 1’s lower inequality and encode the equality criterion as a biconditional and sharpness as a pointwise existence claim.",
+      "definitions": "Equations (1)–(5) give the local SIC overlap, product states, 0-fidelity and identity-referenced process fidelity. The manuscript takes the equivalent finite Kraus survival and trace forms.",
+      "hypotheses": "Every positive qubit number and every local SIC choice are admitted. The Kraus families are finite, completely positive by representation and trace preserving by the adjoint-product sum.",
+      "reviewer": "site-review-F_vShzzh6ajDCo0PbFdiwr3LhTjXk3wN_pvCSf9jaCA",
+      "scope": "The formal target concerns the affine lower inequality and all its equality cases. Pointwise attainment covers its nonnegative range only. For feasible f below one third the affine bound is negative, so this theorem does not classify minimizers in that range. The upper inequality and best-case SDP (21) are outside the target.",
+      "source_statement": "Mayer, arXiv:2109.09629v1, p. 1, Theorem 1, Eq. (8), proves the two-sided bound. Page 3, §III after SDP (20), reads “This leads us to conjecture that the lower bound in Th. 1 is tight for all n.” Page 3, §IV first paragraph, reads “A description of the worst-case process is an open problem.”"
+    },
+    "dependencies": "Target.lean imports Mathlib. The separate fixed proof citation uses the upstream result, Kraus survival, process trace and the four-symbol Pauli relabeling.",
+    "domains": "The carriers are natural n ≥ 1, four unit vectors in complex dimension two at each site, arbitrary finite Kraus families on complex dimension 2^n, and a real attainment parameter f.",
+    "nonvacuity": "Tetrahedral qubit SICs realize the outer hypothesis. The identity channel is trace preserving and the fixed tight_channel provides an attaining family across the whole stated interval.",
+    "preparer": "site-publication-8016969c638430b694a21fa8ac6bca989c3757a4",
+    "reviewer": "site-review-F_vShzzh6ajDCo0PbFdiwr3LhTjXk3wN_pvCSf9jaCA",
+    "source_sha256": "efde1b4a0e3ff1ea21372a6bb377c15c25fe7bc957602ffe0bd9d45b4028f0a0",
+    "target_digest": "c5896ed2cc745ab072323db4e514b7a9d6dadfc266c02fe3ce429ea2f2cf06ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Karl Mayer"
+    ],
+    "locator": "PDF and printed p. 3, §III after Eq. (20), “This leads us to conjecture that the lower bound in Th. 1 is tight for all n”; §IV, first paragraph, “A description of the worst-case process is an open problem.” Definitions 1–2 and Theorem 1 are on p. 1.",
+    "path": "README.md",
+    "prior_credit": "Mayer proved the two-sided inequality in Theorem 1 and reported numerical SDP evidence of lower-bound tightness for n ≤ 4 in §III. TrureTuring at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the affine lower bound, its complete equality characterization and attainment for each f in [1/3, 1], in D5.S3.Quantum.QuantumChannels.MayerZeroFidelityTightness.result. This is the scope of the present formal target.",
+    "revision": "8016969c638430b694a21fa8ac6bca989c3757a4",
+    "sha256": "efde1b4a0e3ff1ea21372a6bb377c15c25fe7bc957602ffe0bd9d45b4028f0a0"
+  },
+  "source_digest": "efde1b4a0e3ff1ea21372a6bb377c15c25fe7bc957602ffe0bd9d45b4028f0a0",
+  "sources": {
+    "README.md": {
+      "sha256": "efde1b4a0e3ff1ea21372a6bb377c15c25fe7bc957602ffe0bd9d45b4028f0a0"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Matrix\n\n/-- Four normalized single-qubit vectors forming a SIC. -/\ndef MayerSIC.IsQubitSIC (s : Fin 4 → Fin 2 → ℂ) : Prop :=\n  (∀ k, star (s k) ⬝ᵥ s k = 1) ∧\n    ∀ k l, k ≠ l → ‖star (s k) ⬝ᵥ s l‖ ^ 2 = (1 / 3 : ℝ)\n\n/-- Product of the local SIC vectors, in the computational basis. -/\ndef MayerSIC.productState {n : ℕ} (s : Fin n → Fin 4 → Fin 2 → ℂ)\n    (κ : Fin n → Fin 4) : (Fin n → Fin 2) → ℂ :=\n  fun x => ∏ i, s i (κ i) (x i)\n\n/-- Average survival probability of the product SIC vectors under a Kraus channel. -/\nnoncomputable def MayerSIC.zeroFidelity {n r : ℕ}\n    (s : Fin n → Fin 4 → Fin 2 → ℂ)\n    (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : ℝ :=\n  ((2 : ℝ) ^ n)⁻¹ ^ 2 * ∑ κ : Fin n → Fin 4,\n    ∑ j, ‖star (MayerSIC.productState s κ) ⬝ᵥ K j *ᵥ MayerSIC.productState s κ‖ ^ 2\n\n/-- Process fidelity with respect to the identity, in its Kraus trace form. -/\nnoncomputable def MayerSIC.processFidelity {n r : ℕ}\n    (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : ℝ :=\n  ((2 : ℝ) ^ n)⁻¹ ^ 2 * ∑ j, ‖trace (K j)‖ ^ 2\n\ninductive MayerSIC.Pauli\n  | I | X | Y | Z\n  deriving DecidableEq\n\nnoncomputable def MayerSIC.pauliMatrix : MayerSIC.Pauli → Matrix (Fin 2) (Fin 2) ℂ\n  | .I => 1\n  | .X => !![0, 1; 1, 0]\n  | .Y => Complex.I • ((!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) ℂ) * !![1, 0; 0, -1])\n  | .Z => !![1, 0; 0, -1]\n\n/-- Tensor product of a word of single-qubit Pauli matrices. -/\nnoncomputable def MayerSIC.wordOp {n : ℕ} (β : Fin n → MayerSIC.Pauli) :\n    Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ :=\n  Matrix.of fun x y => ∏ i, MayerSIC.pauliMatrix (β i) (x i) (y i)\n\n/-- Each Kraus operator has zero coefficient on every Pauli word of weight at least two. -/\nnoncomputable def MayerSIC.HasWeightOneSupport {n r : ℕ}\n    (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) : Prop :=\n  ∀ j β, 2 ≤ hammingDist β (fun _ => MayerSIC.Pauli.I) →\n    trace ((MayerSIC.wordOp β)ᴴ * K j) = 0\n\n/-- Mayer's sharp affine lower bound, equality cases and pointwise attainment. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → ∀ s : Fin n → Fin 4 → Fin 2 → ℂ,\n    (∀ i, MayerSIC.IsQubitSIC (s i)) →\n      (∀ (r : ℕ) (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ),\n        (∑ j, (K j)ᴴ * K j) = 1 →\n          1 - (3 / 2 : ℝ) * (1 - MayerSIC.zeroFidelity s K) ≤ MayerSIC.processFidelity K ∧\n          (MayerSIC.processFidelity K = 1 - (3 / 2 : ℝ) * (1 - MayerSIC.zeroFidelity s K) ↔\n            MayerSIC.HasWeightOneSupport K)) ∧\n      ∀ f : ℝ, (1 / 3 : ℝ) ≤ f → f ≤ 1 →\n        ∃ (r : ℕ) (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ),\n          (∑ j, (K j)ᴴ * K j) = 1 ∧ MayerSIC.zeroFidelity s K = f ∧\n          MayerSIC.processFidelity K = 1 - (3 / 2 : ℝ) * (1 - f)\n",
+    "state": "preparing",
+    "target_digest": "c5896ed2cc745ab072323db4e514b7a9d6dadfc266c02fe3ce429ea2f2cf06ee"
+  },
+  "target_id": "proposition"
+}

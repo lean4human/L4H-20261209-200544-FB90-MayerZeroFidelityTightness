@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint n = 1 is included and the empty register n = 0 is outside the frozen proposition.",
+      "clause": "register-and-local-choices",
+      "conclusion": "Both the universal channel result and existence at any requested fidelity sit inside the same quantification over n and s.",
+      "definitions": "The computational-basis carrier Fin n → Fin 2 has 2^n elements and represents the n-qubit Hilbert space.",
+      "dependencies": "Fin n indexes sites, Fin 4 indexes the SIC states at each site, and Fin 2 indexes the computational qubit basis.",
+      "hypotheses": "The assumptions are 1 ≤ n and IsQubitSIC at every site. The target leaves each site free to choose its own SIC.",
+      "nonvacuity": "Single-qubit SICs exist as tetrahedral qubit rays, so a SIC can be supplied at each site for every positive n.",
+      "quantifiers": "The outer universal quantifiers range over every positive natural n and every independently chosen local family s on Fin n.",
+      "scope_and_credit": "Mayer §I, equations (1)–(3), defines the product-SIC domain. The conjecture in §III quantifies over all n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal squared overlap is one by normalization. The one-third condition applies only when k differs from l.",
+      "clause": "local-sic",
+      "conclusion": "MayerSIC.IsQubitSIC records precisely the local normalized overlap data used in the outer hypothesis.",
+      "definitions": "The conjugated dot product is the complex inner product. Its squared norm is the squared modulus in equation (1).",
+      "dependencies": "The dot product, star and complex norm come from Mathlib. No particular choice of representatives is fixed by the statement.",
+      "hypotheses": "The four vectors at each site are unit vectors and all off-diagonal squared overlaps equal one third.",
+      "nonvacuity": "Normalized representatives of a tetrahedral SIC satisfy these conditions, and rephasing preserves the squared overlaps.",
+      "quantifiers": "Normalization is required for every local label k and the stated overlap is required for each pair of distinct labels k and l.",
+      "scope_and_credit": "The local SIC definition follows Mayer §I, equation (1), with the paper’s labels 1 through 4 reindexed by Fin 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one site the product gives the selected local vector. The definition also applies uniformly to all larger registers.",
+      "clause": "product-state",
+      "conclusion": "The family contains 4^n = d^2 indexed states, corresponding to the tensor products in equation (2).",
+      "definitions": "The tensor product vector has coordinate ∏ i, s i (κ i) (x i) in the computational basis.",
+      "dependencies": "This definition uses finite products on the site type. The subsequent 0-fidelity averages over all multi-indices.",
+      "hypotheses": "The local vectors come from the chosen SICs and are normalized. The target uses the same local labels in the fidelity average.",
+      "nonvacuity": "Each positive register and local SIC family supplies a product vector for every tuple of labels.",
+      "quantifiers": "A multi-index κ chooses one of four labels at each of the n sites and x independently chooses a basis bit at each site.",
+      "scope_and_credit": "The product ensemble and its indexing are from Mayer §I, equation (2) and Definition 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Although r ranges over naturals, r = 0 cannot satisfy the identity on the nonempty computational-basis carrier.",
+      "clause": "kraus-channel",
+      "conclusion": "Each admitted family represents a CPTP process. Finite-dimensional CPTP processes admit a finite Kraus representation of this form.",
+      "definitions": "The sum of conjugate-transpose products is the identity on the computational-basis register, as in the Kraus trace-preserving criterion.",
+      "dependencies": "The induced map is the finite sum Kⱼ ρ Kⱼ†. No unitality, Pauli-diagonality or prescribed Kraus rank is imposed.",
+      "hypotheses": "The Kraus representation gives complete positivity and the displayed identity enforces trace preservation.",
+      "nonvacuity": "The single-operator family with K equal to the identity satisfies the trace-preserving equation for every register.",
+      "quantifiers": "The universal branch ranges over every finite size r and every family K indexed by Fin r of square complex matrices.",
+      "scope_and_credit": "Mayer fixes the CPTP domain in §I and expresses the same constraints in Choi form in §III, equation (20).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension d = 2^n is positive, so the inverse-square factor is well-defined and both fidelity formulas give nonnegative reals.",
+      "clause": "fidelity-definitions",
+      "conclusion": "Both formulas use d⁻². The first is an average over d² inputs and the second squares the entangled-state amplitude.",
+      "definitions": "Expanding the survival sandwich gives |⟨ψκ,Kⱼψκ⟩|². In Definition 2 the normalized entangled overlap with I ⊗ Kⱼ is Tr(Kⱼ)/d.",
+      "dependencies": "The fixed transports use kraus_survival for Definition 1 and process_trace for Definition 2. The frozen formulas themselves import Mathlib.",
+      "hypotheses": "The vectors are the sitewise SIC products and the reference process is the identity. The target applies the formulas to trace-preserving families.",
+      "nonvacuity": "For the identity channel the product survival and normalized entangled survival both give fidelity one.",
+      "quantifiers": "The first formula sums over all tuples κ and all Kraus indices j. The second sums over all Kraus indices j.",
+      "scope_and_credit": "These are the Kraus forms of Mayer Definitions 1–2 and equations (3)–(5), with the normalized entangled vector on a d-element basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 no word has weight at least two, and the identity and weight-one words span all single-qubit matrices.",
+      "clause": "pauli-weight",
+      "conclusion": "The Pauli words form an orthogonal complex matrix basis, so vanishing trace pairings on the higher weights give the stated span.",
+      "definitions": "The matrix word is the tensor product, and its Hamming distance from the all-I word counts its nonidentity sites.",
+      "dependencies": "The Pauli convention for Y is iXZ. wordOp and hammingDist use the coordinates and the all-identity Pauli word.",
+      "hypotheses": "The predicate requires zero trace pairing exactly on words of weight at least two. Weight zero and weight one remain allowed.",
+      "nonvacuity": "The identity matrix and any single-site Pauli have this support, and matrices with higher-weight coefficients can fail it for n ≥ 2.",
+      "quantifiers": "A word β independently selects I, X, Y or Z at each site. The support predicate ranges over every word and Kraus index.",
+      "scope_and_credit": "Pauli support is the description supplied by the later fixed TrureTuring result for Mayer’s §IV question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When F₀ is below one third the affine expression is negative and the inequality still applies.",
+      "clause": "affine-bound",
+      "conclusion": "The Lean formula places the affine expression on the left of ≤ and process fidelity on the right, matching the lower inequality.",
+      "definitions": "MayerSIC.zeroFidelity and MayerSIC.processFidelity are the real quantities in the frozen Definitions 1 and 2 display.",
+      "dependencies": "Mayer’s Theorem 1 supplies the original bound. The fixed TrureTuring lower_bound and channel_bound have the same direction.",
+      "hypotheses": "This branch assumes the SIC and trace-preserving hypotheses. It imposes no restriction on the value of F₀.",
+      "nonvacuity": "The identity channel gives an admissible equality case at F₀ = 1, so the universal assertion has valid instances.",
+      "quantifiers": "The inequality is required for every finite family K satisfying the trace-preserving equation for each positive n and local SIC choice.",
+      "scope_and_credit": "The lower inequality is Mayer’s published equation (8). The upper inequality F ≤ F₀ lies outside the registered problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the support condition is automatic, consistent with Mayer equation (22) and the surrounding discussion.",
+      "clause": "equality-iff",
+      "conclusion": "Both implications of ↔ are retained. Equivalently every Kraus operator is in the span of the identity and all weight-one words.",
+      "definitions": "The left side is equality in the affine lower bound. The right side is vanishing of all weight-at-least-two coefficients in every Kⱼ.",
+      "dependencies": "The frozen trace support predicate uses an orthogonal Pauli basis. The fixed upstream channel_bound supplies the biconditional.",
+      "hypotheses": "The description is for the same n, local SIC family and CPTP process as the universal lower inequality.",
+      "nonvacuity": "The identity process satisfies the support condition. For n ≥ 2 a single higher-weight Pauli unitary gives a family outside the equality class.",
+      "quantifiers": "The biconditional holds for every trace-preserving finite family, with the support predicate quantifying over every j and every Pauli word.",
+      "scope_and_credit": "Mayer asks for a description in §IV. The precise Pauli characterization is due here to the fixed TrureTuring solution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included. At f = 1/3 the attained process fidelity is zero and at f = 1 it is one.",
+      "clause": "pointwise-attainment",
+      "conclusion": "The witness attains the affine lower bound at each prescribed f. Combined with the universal bound, this yields a minimum at that f.",
+      "definitions": "The witness satisfies trace preservation, F₀ = f and F = 1 − (3/2)(1 − f) in the same conjunction.",
+      "dependencies": "This clause is the existence branch of the fixed claim. It uses the same finite Kraus trace and survival quantities as the first branch.",
+      "hypotheses": "The fidelity parameter is subject to both 1/3 ≤ f and f ≤ 1. The SIC assumptions are already in the outer quantifiers.",
+      "nonvacuity": "The fixed tight_channel provides a four-operator witness on one site for arbitrary allowed f, including both endpoints.",
+      "quantifiers": "For every positive n, every allowed local SIC family, and every real f in the closed interval, the target asks for some r and K.",
+      "scope_and_credit": "Mayer conjectures all-n sharpness after equation (20). The frozen target makes its nonnegative affine range explicit as [1/3,1].",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bf453273e5a9ed0e1797ad1517efdb4c8abe9e39d4fdae2e1b00c7362f6133a7",
+  "repository": "lean4human/L4H-20261209-200544-FB90-MayerZeroFidelityTightness",
+  "reviewer_operation": "site-review-F_vShzzh6ajDCo0PbFdiwr3LhTjXk3wN_pvCSf9jaCA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine exact excerpts of the revision 3 manuscript cover the positive register and arbitrary local SIC choices, the normalized SIC vectors and product inputs, finite CPTP Kraus data, both fidelity formulas, Pauli weight, the lower inequality, its equality biconditional, and existence at each real f in the closed interval [1/3, 1]. The corrected Chinese statement says “Mayer 在定理 1 中证明了下述仿射下界。请刻画等号成立的情形，并证明该下界在其非负范围内逐值可达。” and gives the same formulas and obligations as the English source. Mayer proves the lower inequality as part of the two-sided Eq. (8). His words on p. 3 are “This leads us to conjecture that the lower bound in Th. 1 is tight for all n.” (§III, after SDP (20)) and “A description of the worst-case process is an open problem.” (§IV, first paragraph). The Pauli criterion and pointwise witnesses come from the pinned TrureTuring result. The upper inequality, the best-case optimization and the minimizers for feasible f below 1/3 fall outside the registered claim.",
+  "source_digest": "efde1b4a0e3ff1ea21372a6bb377c15c25fe7bc957602ffe0bd9d45b4028f0a0",
+  "target_id": "proposition"
+}
