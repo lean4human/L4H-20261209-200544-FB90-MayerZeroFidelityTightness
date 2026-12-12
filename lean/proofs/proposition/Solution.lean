@@ -68,9 +68,13 @@ private theorem mayerSupportEq {n r : ℕ}
 private theorem mayerZeroEq {n r : ℕ} (s : Fin n → Fin 4 → Fin 2 → ℂ)
     (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) :
     MayerSIC.zeroFidelity s K = MayerZeroFidelityTightness.zeroFidelity s K := by
-  simp only [MayerSIC.zeroFidelity, MayerZeroFidelityTightness.zeroFidelity,
-    MayerKnillInfidelityScalingCore.kraus_survival, MayerSIC.productState,
-    MayerZeroFidelityTightness.productState]
+  unfold MayerSIC.zeroFidelity MayerZeroFidelityTightness.zeroFidelity
+  refine congrArg (fun total : ℝ => ((2 : ℝ) ^ n)⁻¹ ^ 2 * total) ?_
+  refine Finset.sum_congr rfl ?_
+  intro κ _
+  change (∑ j, ‖star (MayerZeroFidelityTightness.productState s κ) ⬝ᵥ
+    K j *ᵥ MayerZeroFidelityTightness.productState s κ‖ ^ 2) = _
+  rw [MayerKnillInfidelityScalingCore.kraus_survival]
 
 private theorem mayerProcessEq {n r : ℕ}
     (K : Fin r → Matrix (Fin n → Fin 2) (Fin n → Fin 2) ℂ) :
